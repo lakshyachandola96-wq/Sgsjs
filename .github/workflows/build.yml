@@ -1,0 +1,21 @@
+name: Build XenosMenu
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q XenosMenu-source.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+      - run: gradle build --no-daemon
+        working-directory: XenosMenu
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XenosMenu-1.0
+          path: XenosMenu/build/libs/XenosMenu-1.0.jar
